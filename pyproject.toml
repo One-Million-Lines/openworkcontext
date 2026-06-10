@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owce"
+version = "0.1.0"
+description = "Open Work Context Engine - ingest, normalize, enrich and expose work data through a flexible, pluggable architecture."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "OWCE Contributors" }]
+keywords = ["context", "knowledge", "ingestion", "agents", "rag", "open-source"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Core has ZERO required runtime dependencies. Everything advanced is an extra.
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+postgres = ["psycopg[binary]>=3.1"]
+pgvector = ["psycopg[binary]>=3.1"]
+"llm-openai" = ["openai>=1.30"]
+mcp = ["mcp>=1.2"]
+test = ["pytest>=7", "pytest-cov>=4"]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.4"]
+
+[project.scripts]
+owce = "owce.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/openworkcontext"
+Issues = "https://github.com/your-org/openworkcontext/issues"
+
+[tool.setuptools.packages.find]
+include = ["owce*"]
+exclude = ["tests*", "examples*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
